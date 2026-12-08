@@ -42,7 +42,9 @@ const PATHS = {
   user: '<circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/>',
   arrowRight: '<path d="M4 12h15M13.5 6.5 20 12l-6.5 5.5"/>',
   spark: '<path d="M12 3.5 13.8 9l5.7 1.8L13.8 12.6 12 18l-1.8-5.4L4.5 10.8 10.2 9 12 3.5Z"/>',
-  trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7"/>'
+  trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/>',
+  moon: '<path d="M20 13.4A8.3 8.3 0 0 1 10.6 4a8.4 8.4 0 1 0 9.4 9.4Z"/>'
 };
 
 function icon(name, size = 18, stroke = 1.8) {
@@ -102,6 +104,13 @@ const THEMES = [
 ];
 const THEME_KEY = 'lms-theme';
 
+/* Light or dark surfaces; the palette stays whatever theme is chosen. */
+const MODES = [
+  { id: 'light', name: 'Light' },
+  { id: 'dark', name: 'Dark' }
+];
+const MODE_KEY = 'lms-mode';
+
 function applyTheme(id) {
   const meta = THEMES.find((t) => t.id === id) || THEMES[0];
   const theme = meta.id;
@@ -120,6 +129,31 @@ function applyTheme(id) {
 }
 
 applyTheme(document.documentElement.dataset.theme || 'navy');
+
+function applyMode(id) {
+  const mode = MODES.some((m) => m.id === id) ? id : 'light';
+  document.documentElement.dataset.mode = mode;
+  try {
+    localStorage.setItem(MODE_KEY, mode);
+  } catch (err) {
+    /* Private browsing can block storage; the mode still applies. */
+  }
+  document.querySelectorAll('[data-mode-id]').forEach((btn) =>
+    btn.setAttribute('aria-pressed', String(btn.dataset.modeId === mode))
+  );
+}
+
+/** The Light / Dark pair, shown in Settings and in the top-bar picker. */
+function modeRow() {
+  const current = document.documentElement.dataset.mode || 'light';
+  return `<div class="mode-row" role="group" aria-label="Light or dark appearance">
+    ${MODES.map((m) => `<button type="button" class="mode-btn" data-mode-id="${m.id}" aria-pressed="${m.id === current}">
+      ${icon(m.id === 'dark' ? 'moon' : 'sun', 15)} ${m.name}
+    </button>`).join('')}
+  </div>`;
+}
+
+applyMode(document.documentElement.dataset.mode || 'light');
 
 /* ------------------------------------------------------------------ */
 /*  Tiny helpers                                                       */
@@ -2056,8 +2090,9 @@ PAGES.settings = async function (view) {
 
       <div class="stack">
         <div class="card">
-          <div class="card-head"><div><h2>Appearance</h2><p>Colour theme for this browser</p></div></div>
+          <div class="card-head"><div><h2>Appearance</h2><p>Light or dark, and the colour theme for this browser</p></div></div>
           <div class="card-body">
+            ${modeRow()}
             <div class="theme-grid" role="group" aria-label="Colour theme">
               ${THEMES.map((t) => `
                 <button type="button" class="theme-option" data-theme-id="${t.id}" aria-pressed="${(document.documentElement.dataset.theme || 'navy') === t.id}">
@@ -2221,6 +2256,7 @@ function setupThemePicker() {
   const render = () => {
     const current = document.documentElement.dataset.theme || 'navy';
     panel.innerHTML = `<div class="theme-panel-head"><strong>Colour theme</strong><span>Every page</span></div>
+      ${modeRow()}
       ${THEMES.map((t) => `<button type="button" class="theme-choice" data-theme-id="${t.id}" aria-pressed="${t.id === current}">
           <span class="theme-swatch" style="background:${t.colors[0]}"><i style="background:${t.colors[1]}"></i><i style="background:${t.colors[2]}"></i></span>
           <span class="theme-choice-text"><strong>${t.name}</strong><small>${t.hint}</small></span>
@@ -2251,6 +2287,14 @@ function setupThemePicker() {
       const selected = panel.querySelector('[aria-pressed="true"]');
       if (selected) selected.focus();
     }
+  });
+
+  /* One handler covers the Light / Dark switch wherever it is rendered. */
+  document.addEventListener('click', (e) => {
+    const modeBtn = e.target.closest('[data-mode-id]');
+    if (!modeBtn) return;
+    applyMode(modeBtn.dataset.modeId);
+    if (!panel.hidden) close();
   });
 
   document.addEventListener('click', (e) => {

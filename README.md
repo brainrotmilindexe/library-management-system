@@ -313,7 +313,11 @@ Ten pages, all connected to the C core:
 
 **Colour themes.** Settings → Appearance offers Meridian Navy (default), Oxford Emerald, Library Burgundy, Royal Violet and Graphite Cyan. A theme recolours the sidebar chrome, buttons, links, charts and accent surfaces through CSS custom properties; neutral page surfaces and the green/amber/red status colours stay readable in every palette. The choice is a presentation preference stored in this browser's `localStorage` (not in the C records), applied before first paint and remembered across reloads.
 
-Top bar: global search (students and books), notification panel for overdue loans, current date. The layout is responsive: permanent sidebar on desktop, off-canvas drawer on tablet/mobile, cards reflow from four to two to one column.
+**Light and dark.** The same Appearance card, and the colour picker in the top bar, switch between light and dark surfaces. Every palette has a dark counterpart: page and card surfaces darken, text and lines flip, and the accent family brightens so buttons, links and status chips stay readable. The first visit follows the operating system's dark-mode preference; the choice is then stored in this browser. Both modes were checked for text contrast on all ten pages in all five palettes.
+
+![Dark mode](files/dark-mode.png)
+
+Top bar: global search (students and books), notification panel for overdue loans, current date, and the appearance picker (light/dark plus the five palettes). The layout is responsive: permanent sidebar on desktop, off-canvas drawer on tablet/mobile, cards reflow from four to two to one column.
 
 ![Student registration](files/students-final.png)
 
