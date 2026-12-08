@@ -6,7 +6,7 @@
  * WebAssembly module; this file never decides a rule on its own.
  */
 
-import { api, init, persist, localDateISO } from './api.js';
+import { api, init, persist, localDateISO, isSharedStorage } from './api.js';
 
 /* ------------------------------------------------------------------ */
 /*  Icons                                                              */
@@ -354,9 +354,41 @@ async function boot() {
   }
 }
 
+/* The storage wording follows whichever backend is actually in use: the
+ * shared server copy on the published site, or this browser's IDBFS copy
+ * when the page is served without /api/state. */
+function storageInfo() {
+  if (isSharedStorage()) {
+    return {
+      title: 'Shared data store',
+      sidebar: 'Records are written by the C program to <code>.dat</code> files on the shared server database, so every visitor sees the same library.',
+      footer: 'Business logic in C (WebAssembly) · shared file storage on the server',
+      backupSubtitle: 'The C program keeps its records in .dat files on the shared server database. Export them as a single text backup, or restore a validated backup.',
+      backupNote: `<strong>One shared library.</strong> Records live in the server database, so every visitor sees the same students, books and loans. Export a backup before making large changes.`,
+      chip: 'Shared database',
+      persistence: 'Shared server database (D1)',
+      notice: 'This installation keeps one shared library: every visitor to this address sees the same records. Use <a href="#/backup">Data backup</a> to keep an external copy.'
+    };
+  }
+  return {
+    title: 'Local data store',
+    sidebar: 'Records are written by the C program to <code>.dat</code> files held in this browser (IndexedDB).',
+    footer: 'Business logic in C (WebAssembly) · file storage via IndexedDB',
+    backupSubtitle: 'The C program keeps its records in .dat files inside this browser. Export them as a single text backup, or restore a validated backup.',
+    backupNote: `<strong>Local storage only.</strong> This build stores the library in this browser's IndexedDB filesystem (mounted at <code>/data</code>). Records survive refreshes and browser restarts on this computer, but they are not a shared multi-computer database. Export a backup regularly and keep the file safe.`,
+    chip: 'IndexedDB',
+    persistence: 'Emscripten IDBFS → IndexedDB',
+    notice: `This is a single-browser installation. Records are not shared between computers and clearing this site's browser data removes them. Use <a href="#/backup">Data backup</a> to keep an external copy.`
+  };
+}
+
 function setupShell(info) {
   document.getElementById('brandName').textContent = info.settings.libraryName;
   document.getElementById('storageVersion').textContent = `C core ${info.version}`;
+  const storage = storageInfo();
+  document.getElementById('storageTitle').textContent = storage.title;
+  document.getElementById('storageText').innerHTML = storage.sidebar;
+  document.getElementById('footStorage').textContent = storage.footer;
   const date = new Date(`${TODAY}T00:00:00`);
   document.getElementById('dateText').textContent = date.toLocaleDateString('en-GB', {
     weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
@@ -1881,9 +1913,9 @@ PAGES.backup = async function (view) {
     ${pageHead({
       eyebrow: 'Administration',
       title: 'Data backup & restore',
-      subtitle: 'The C program keeps its records in .dat files inside this browser. Export them as a single text backup, or restore a validated backup.'
+      subtitle: storageInfo().backupSubtitle
     })}
-    <div class="note">${icon('shield', 18)}<div><strong>Local storage only.</strong> This build stores the library in this browser's IndexedDB filesystem (mounted at <code>/data</code>). Records survive refreshes and browser restarts on this computer, but they are not a shared multi-computer database. Export a backup regularly and keep the file safe.</div></div>
+    <div class="note">${icon('shield', 18)}<div>${storageInfo().backupNote}</div></div>
 
     <div class="grid grid-2" style="margin-top:16px">
       <div class="card">
@@ -1913,7 +1945,7 @@ PAGES.backup = async function (view) {
     </div>
 
     <div class="card" style="margin-top:16px">
-      <div class="card-head"><div><h2>Files in the C data directory</h2><p id="fileCaption">${info.ok ? esc(info.data.libraryName) : ''}</p></div><span class="chip chip-blue chip-dot">IndexedDB</span></div>
+      <div class="card-head"><div><h2>Files in the C data directory</h2><p id="fileCaption">${info.ok ? esc(info.data.libraryName) : ''}</p></div><span class="chip chip-blue chip-dot">${esc(storageInfo().chip)}</span></div>
       <div class="card-body flush" id="fileList">${skeletonRows()}</div>
     </div>`;
 
@@ -2111,7 +2143,7 @@ PAGES.settings = async function (view) {
             <div class="kv">
               <div class="kv-row"><span>Business logic</span><strong>C compiled to WebAssembly</strong></div>
               <div class="kv-row"><span>Record storage</span><strong>.dat files via fopen/fread/fwrite/fseek</strong></div>
-              <div class="kv-row"><span>Persistence</span><strong>Emscripten IDBFS → IndexedDB</strong></div>
+              <div class="kv-row"><span>Persistence</span><strong>${esc(storageInfo().persistence)}</strong></div>
               <div class="kv-row"><span>Interface</span><strong>HTML, CSS and rendering only</strong></div>
               <div class="kv-row"><span>C core version</span><strong>${esc(s.updated ? s.updated : '1.0.0')}</strong></div>
             </div>
@@ -2121,7 +2153,7 @@ PAGES.settings = async function (view) {
         <div class="card">
           <div class="card-head"><div><h2>Storage notice</h2><p>Read before using real records</p></div></div>
           <div class="card-body">
-            <div class="note">${icon('shield', 18)}<div>This is a single-browser installation. Records are not shared between computers and clearing this site's browser data removes them. Use <a href="#/backup">Data backup</a> to keep an external copy.</div></div>
+            <div class="note">${icon('shield', 18)}<div>${storageInfo().notice}</div></div>
           </div>
         </div>
       </div>

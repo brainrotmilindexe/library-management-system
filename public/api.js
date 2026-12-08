@@ -33,6 +33,11 @@ const STATE_URL = 'api/state';
 let sharedMode = false;
 let sharedVersion = 0;
 
+/** True when the page is backed by the shared server copy (/api/state). */
+export function isSharedStorage() {
+  return sharedMode;
+}
+
 const bytesToBase64 = (bytes) => {
   let text = '';
   const chunk = 0x8000;

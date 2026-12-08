@@ -33,7 +33,7 @@
       <h1>Library Management System</h1>
       <p id="bootMessage">Starting the C library core…</p>
       <div class="boot-bar"><span></span></div>
-      <p class="boot-note">C · WebAssembly · IndexedDB file system</p>
+      <p class="boot-note">C · WebAssembly · .dat file storage</p>
     </div>
   </div>
 
@@ -60,9 +60,9 @@
         <div class="storage-card">
           <div class="storage-row">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Local data store</span>
+            <span id="storageTitle">Data store</span>
           </div>
-          <p>Records are written by the C program to <code>.dat</code> files held in this browser (IndexedDB).</p>
+          <p id="storageText">Records are written by the C program to <code>.dat</code> files.</p>
           <span class="storage-version" id="storageVersion">C core 1.0.0</span>
         </div>
       </div>
@@ -109,7 +109,7 @@
       <footer class="app-foot">
         <span>Library Management System · B.Tech C Programming project</span>
         <span class="dot-sep">•</span>
-        <span>Business logic in C (WebAssembly) · file storage via IndexedDB</span>
+        <span id="footStorage">Business logic in C (WebAssembly)</span>
       </footer>
     </div>
   </div>
