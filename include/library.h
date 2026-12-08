@@ -18,7 +18,7 @@
 #include <ctype.h>
 
 #define LIB_VERSION "1.0.0"
-#define LIB_DEFAULT_NAME "Meridian University Library"
+#define LIB_DEFAULT_NAME "Library Management System"
 
 /* ------------------------------------------------------------------ */
 /*  Storage locations.  The data directory is mounted by the browser   */

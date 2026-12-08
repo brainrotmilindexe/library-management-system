@@ -4,7 +4,7 @@
  * The backup is a single human-readable text file:
  *
  *   LMS-BACKUP|1
- *   SETTINGS|Meridian University Library|21|3|60|0|3|6|2026-12-07
+ *   SETTINGS|Library Management System|21|3|60|0|3|6|2026-12-07
  *   STUDENTS|1
  *   STU|S2024001|Aarav Sharma|Computer Science|2nd Year|...|2026-12-07
  *   ...

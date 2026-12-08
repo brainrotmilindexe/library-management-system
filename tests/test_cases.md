@@ -1,6 +1,6 @@
 # Test cases and results
 
-**Project:** Meridian University Library Management System (C core compiled to WebAssembly)
+**Project:** Library Management System (C core compiled to WebAssembly)
 **Test date:** 7 December 2026
 **C core version:** 1.0.0
 

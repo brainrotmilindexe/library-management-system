@@ -1,4 +1,4 @@
-# Meridian University Library Management System
+# Library Management System
 
 A complete library administration system for a B.Tech **C Programming** project. Every business rule — registration, validation, allocation, returns, fines, search, reports, backup — is implemented in **C**, compiled to **WebAssembly** with Emscripten, and run inside the browser. The web interface is only a renderer: it sends input to C, displays the JSON that C returns, and never re-implements a rule.
 
@@ -272,7 +272,7 @@ A backup is a single human-readable file:
 
 ```
 LMS-BACKUP|1
-SETTINGS|Meridian University Library|21|3|60|0|3|6|2026-12-07
+SETTINGS|Library Management System|21|3|60|0|3|6|2026-12-07
 STUDENTS|1
 STU|S2024001|Aarav Sharma|Computer Science|2nd Year|aarav@university.edu|9876543210|2026-12-07
 FACULTY|1
