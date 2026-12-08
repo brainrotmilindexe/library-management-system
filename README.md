@@ -315,6 +315,14 @@ Ten pages, all connected to the C core:
 
 Top bar: global search (students and books), notification panel for overdue loans, current date. The layout is responsive: permanent sidebar on desktop, off-canvas drawer on tablet/mobile, cards reflow from four to two to one column.
 
+![Student registration](files/students-final.png)
+
+*Students — the form is validated in C before anything is written to `students.dat`; the directory searches ID, name and department.*
+
+![Transaction history](files/transactions-final.png)
+
+*Transactions — every allocation and return, with due dates, statuses and fines computed by the C core.*
+
 ---
 
 ## 10. Where each C concept is used
