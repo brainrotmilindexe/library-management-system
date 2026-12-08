@@ -4,13 +4,17 @@ A complete library administration system for a B.Tech **C Programming** project.
 
 Records live in real `.dat` files opened with `fopen` / `fread` / `fwrite` / `fseek` / `fclose` / `remove`. In the browser those files sit on Emscripten's **IDBFS** filesystem, which is backed by IndexedDB, so they survive page reloads and browser restarts.
 
+**Live demo: <https://meridian-university-library-kh7z7s.freebuff.site>** — nothing to install. The site seeds its demo records on first visit and every visitor shares the same library.
+
 ![Dashboard](files/dashboard-final.png)
 
 ---
 
 ## 1. Run it
 
-You only need Python 3 to serve the prebuilt site.
+To try it without installing anything, open the live demo above. The published site keeps one shared set of records for all visitors.
+
+To run it yourself locally, you only need Python 3 to serve the prebuilt site.
 
 ```bash
 make serve            # or: python3 -m http.server 3000 --bind 0.0.0.0
