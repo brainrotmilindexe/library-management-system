@@ -69,6 +69,16 @@ Boot sequence (`public/api.js`):
 
 Every mutation ends with `persist()` → `FS.syncfs(false, …)`, so success is only reported to the user after the data has actually been flushed to IndexedDB. If writing fails, the C function returns an error and the UI shows it.
 
+### One shared library on the published site
+
+`python3 -m http.server` is a plain static server, so there each browser keeps its own records. The published site adds a small backend (`deploy-worker.js`) that keeps **one** copy of the `.dat` files in a D1 database, so every visitor sees the same library:
+
+1. On boot the page asks `GET /api/state` for the shared `.dat` files and writes them into the C filesystem before `api_init()` runs. If that endpoint is missing (a local static server), the page silently falls back to its own IndexedDB copy.
+2. After every mutation `persist()` sends the files to `PUT /api/state`.
+3. Each write carries the version it started from. The `UPDATE` only applies when the stored version still matches, so a browser working from stale data cannot overwrite someone else's change; it receives `409` with the current files, shows a notice and reloads the shared copy.
+
+The C core still decides every rule and writes the files; the Worker only stores and hands back what C produced.
+
 ### Why the logic is not duplicated in JavaScript
 
 `public/api.js` contains no validation, no date arithmetic, no fine maths and no inventory bookkeeping. It only:
@@ -359,7 +369,8 @@ Full matrix and observed values: [`tests/test_cases.md`](tests/test_cases.md). R
 
 ## 12. Limitations (stated honestly)
 
-* **Single-browser storage.** Data is kept in this browser profile's IndexedDB. Two computers do not share records, and clearing site data deletes them. The backup file is the way to move or preserve data.
+* **Sharing depends on how it is served.** The published site shares one library through `POST`/`GET /api/state`; a plain static server (`make serve`) keeps records in that browser profile only, and clearing site data deletes them. The backup file remains the way to move or preserve data.
+* **Simultaneous edits are last-writer-safe, not merged.** If two operators change the library at the same moment, the later browser is asked to reload the shared copy, so its unsaved change is dropped rather than corrupting the records.
 * **No authentication.** It is an administration console for one trusted operator, as the assignment describes.
 * **Printing** uses the browser's print dialog on a print-optimised report view.
 * **Faculty policy** is a design decision (60 days, no fine by default) because the assignment leaves it open; it is fully configurable in Settings.

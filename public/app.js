@@ -360,6 +360,13 @@ function setupShell(info) {
   setupSearch();
   setupThemePicker();
   setupNotifications();
+
+  /* Someone else changed the shared library while this page was open; the
+     server keeps their version, so pull it in and redraw. */
+  document.addEventListener('lms:shared-conflict', () => {
+    toast('alert', 'Library updated elsewhere', 'Another session changed the shared records. Reloading the latest copy…');
+    setTimeout(() => location.reload(), 1400);
+  });
 }
 
 function navItem(item) {
