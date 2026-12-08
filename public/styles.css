@@ -13,8 +13,8 @@
 
   --ink: #0e2138;
   --ink-soft: #2b3f57;
-  --muted: #64748b;
-  --muted-light: #94a3b8;
+  --muted: #5f7087;
+  --muted-light: #64748b;
 
   --bg: #f4f6fb;
   --card: #ffffff;
@@ -66,8 +66,8 @@
 
   --btn-from: #2a6bea;
   --btn-to: #1d55c9;
-  --btn-hover-from: #2f74f7;
-  --btn-hover-to: #1c4fbd;
+  --btn-hover-from: #2563eb;
+  --btn-hover-to: #1e40af;
   --btn-shadow: rgba(29, 78, 216, 0.25);
   --btn-glow: rgba(29, 78, 216, 0.6);
 
@@ -115,7 +115,7 @@
 
   --chrome-text: #d9f2ea;
   --chrome-muted: #8bb8a9;
-  --chrome-label: #6f9c8d;
+  --chrome-label: #74a394;
   --chrome-soft: #b8d9ce;
   --chrome-icon: #6ee7b7;
   --chrome-end: #0b3a30;
@@ -125,9 +125,9 @@
   --nav-active-ring: rgba(110, 231, 183, 0.2);
   --nav-glow: rgba(110, 231, 183, 0.6);
 
-  --btn-from: #0b8f76;
+  --btn-from: #0b7f69;
   --btn-to: #047857;
-  --btn-hover-from: #12a88b;
+  --btn-hover-from: #047857;
   --btn-hover-to: #036b50;
   --btn-shadow: rgba(4, 120, 87, 0.25);
   --btn-glow: rgba(4, 120, 87, 0.55);
@@ -162,7 +162,7 @@
 
   --chrome-text: #f6dde2;
   --chrome-muted: #c08f9b;
-  --chrome-label: #a06b77;
+  --chrome-label: #b88490;
   --chrome-soft: #e0bcc4;
   --chrome-icon: #fda4af;
   --chrome-end: #3d0d1a;
@@ -173,9 +173,9 @@
   --nav-glow: rgba(253, 164, 175, 0.55);
 
   --btn-from: #b31b3f;
-  --btn-to: #8f102f;
-  --btn-hover-from: #c92748;
-  --btn-hover-to: #7c0d28;
+  --btn-to: #9f1239;
+  --btn-hover-from: #9f1239;
+  --btn-hover-to: #881337;
   --btn-shadow: rgba(159, 18, 57, 0.25);
   --btn-glow: rgba(159, 18, 57, 0.55);
 
@@ -209,7 +209,7 @@
 
   --chrome-text: #e6e0fa;
   --chrome-muted: #a396c9;
-  --chrome-label: #8577ad;
+  --chrome-label: #9587be;
   --chrome-soft: #cfc6e8;
   --chrome-icon: #c4b5fd;
   --chrome-end: #1e1247;
@@ -220,9 +220,9 @@
   --nav-glow: rgba(196, 181, 253, 0.6);
 
   --btn-from: #7c4ceb;
-  --btn-to: #6530c9;
-  --btn-hover-from: #8d61f5;
-  --btn-hover-to: #5826b8;
+  --btn-to: #6d28d9;
+  --btn-hover-from: #6d28d9;
+  --btn-hover-to: #5b21b6;
   --btn-shadow: rgba(109, 40, 217, 0.25);
   --btn-glow: rgba(109, 40, 217, 0.55);
 
@@ -256,7 +256,7 @@
 
   --chrome-text: #dce7eb;
   --chrome-muted: #8ea3ab;
-  --chrome-label: #728891;
+  --chrome-label: #7f95a0;
   --chrome-soft: #b9c9d0;
   --chrome-icon: #67e8f9;
   --chrome-end: #1f252b;
@@ -266,10 +266,10 @@
   --nav-active-ring: rgba(103, 232, 249, 0.18);
   --nav-glow: rgba(103, 232, 249, 0.5);
 
-  --btn-from: #0a93b0;
-  --btn-to: #0b6f84;
-  --btn-hover-from: #13aac7;
-  --btn-hover-to: #095f72;
+  --btn-from: #0b7f97;
+  --btn-to: #0e7490;
+  --btn-hover-from: #0e7490;
+  --btn-hover-to: #155e75;
   --btn-shadow: rgba(14, 116, 144, 0.25);
   --btn-glow: rgba(14, 116, 144, 0.5);
 
@@ -303,7 +303,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Class-level display rules must never resurrect a hidden element. */
 [hidden] { display: none !important; }
 button, input, select, textarea { font: inherit; color: inherit; }
-a { color: var(--blue-600); }
+a { color: var(--blue-700); }
 code { font-family: var(--mono); font-size: 0.92em; }
 
 ::selection { background: var(--blue-100); }
@@ -526,7 +526,7 @@ button.menu-btn { display: none; }
   transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
   outline: none;
 }
-.global-search input::placeholder { color: #93a3b8; }
+.global-search input::placeholder { color: var(--muted-light); }
 .global-search input:focus {
   background: #fff;
   border-color: var(--accent-border);
@@ -596,6 +596,46 @@ button.menu-btn { display: none; }
 }
 .icon-btn:hover { background: #f1f5fb; border-color: var(--line); color: var(--ink); }
 
+.theme-wrap { position: relative; }
+.theme-dot {
+  position: absolute; right: 6px; bottom: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid #fff; background: var(--blue-600);
+  pointer-events: none;
+}
+.theme-panel {
+  position: absolute; right: 0; top: calc(100% + 10px);
+  width: 262px;
+  background: #fff; border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: var(--shadow-md);
+  padding: 8px; z-index: 60;
+  animation: rise 0.16s var(--ease);
+}
+.theme-panel-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding: 7px 8px 9px; border-bottom: 1px solid var(--line); margin-bottom: 6px;
+}
+.theme-panel-head strong { font-size: 12.5px; color: var(--ink); }
+.theme-panel-head span { font-size: 10.5px; color: var(--muted); }
+.theme-choice {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: none; border: 0; border-radius: 9px; padding: 7px 8px;
+  text-align: left; cursor: pointer; color: var(--ink);
+  transition: background 0.15s;
+}
+.theme-choice:hover { background: var(--blue-50); }
+.theme-choice:focus-visible { outline: 2px solid var(--accent-border); outline-offset: -2px; }
+.theme-choice[aria-pressed="true"] { background: var(--blue-50); }
+.theme-choice .theme-swatch { width: 30px; height: 26px; flex: none; }
+.theme-choice-text { min-width: 0; flex: 1; }
+.theme-choice-text strong { display: block; font-size: 12.5px; font-weight: 600; }
+.theme-choice-text small {
+  display: block; font-size: 10.5px; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.theme-check { flex: none; display: grid; place-items: center; color: var(--blue-700); opacity: 0; }
+.theme-choice[aria-pressed="true"] .theme-check { opacity: 1; }
+
 .notif-wrap { position: relative; }
 .notif-badge {
   position: absolute; top: 4px; right: 4px;
@@ -645,7 +685,7 @@ button.menu-btn { display: none; }
 .app-foot {
   padding: 0 28px 22px;
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-  font-size: 11.5px; color: var(--muted-light);
+  font-size: 11.5px; color: var(--muted);
 }
 .dot-sep { opacity: 0.6; }
 
@@ -656,7 +696,7 @@ button.menu-btn { display: none; }
 }
 .eyebrow {
   font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.16em;
-  font-weight: 700; color: var(--blue-600); margin-bottom: 6px;
+  font-weight: 700; color: var(--blue-700); margin-bottom: 6px;
 }
 .page-head h1 {
   font-size: 25px; font-weight: 680; letter-spacing: -0.025em; color: var(--ink);
@@ -772,7 +812,7 @@ button.menu-btn { display: none; }
 
 .link-btn {
   background: none; border: 0; padding: 0; cursor: pointer;
-  color: var(--blue-600); font-size: 12.5px; font-weight: 600;
+  color: var(--blue-700); font-size: 12.5px; font-weight: 600;
 }
 .link-btn:hover { text-decoration: underline; }
 
@@ -798,7 +838,7 @@ button.menu-btn { display: none; }
   transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
 }
 textarea.input { height: auto; padding: 10px 12px; line-height: 1.5; resize: vertical; }
-.input::placeholder { color: #a2afc1; }
+.input::placeholder { color: var(--muted-light); }
 .input:focus, .select:focus {
   border-color: var(--accent-border);
   box-shadow: 0 0 0 4px var(--focus-ring);
@@ -1019,9 +1059,9 @@ table.data td.actions { text-align: right; white-space: nowrap; }
 .activity-main span { display: block; font-size: 11.5px; color: var(--muted); }
 .activity-meta { text-align: right; font-size: 11px; color: var(--muted-light); white-space: nowrap; }
 
-.mini-list { display: grid; }
+.mini-list { display: grid; grid-template-columns: minmax(0, 1fr); }
 .mini-row {
-  display: flex; align-items: center; gap: 11px;
+  display: flex; align-items: center; gap: 11px; min-width: 0;
   padding: 10px 18px; border-bottom: 1px solid #eff3f9;
 }
 .mini-row:last-child { border-bottom: 0; }
@@ -1269,6 +1309,7 @@ table.data td.actions { text-align: right; white-space: nowrap; }
   border-color: var(--blue-500);
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
+.theme-option:last-child { grid-column: 1 / -1; }
 .theme-swatch { display: flex; height: 34px; border-radius: 7px; overflow: hidden; }
 .theme-swatch i { flex: 1; }
 .theme-swatch i:first-child { flex: 1.5; }
@@ -1307,6 +1348,7 @@ table.data td.actions { text-align: right; white-space: nowrap; }
   .view { padding: 18px 16px 28px; }
   .app-foot { padding: 0 16px 18px; }
   .date-chip { display: none; }
+  .theme-panel { right: -84px; }
   .global-search kbd { display: none; }
   .global-search input { padding-right: 12px; font-size: 13px; }
   .page-head h1 { font-size: 21px; }

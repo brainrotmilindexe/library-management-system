@@ -103,13 +103,20 @@ const THEMES = [
 const THEME_KEY = 'lms-theme';
 
 function applyTheme(id) {
-  const theme = THEMES.some((t) => t.id === id) ? id : 'navy';
+  const meta = THEMES.find((t) => t.id === id) || THEMES[0];
+  const theme = meta.id;
   document.documentElement.dataset.theme = theme;
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch (err) {
     /* Private browsing can block storage; the theme still applies. */
   }
+
+  /* Keep the top-bar switcher in step (it may not exist yet on first run). */
+  const dot = document.getElementById('themeDot');
+  if (dot) dot.style.background = meta.colors[1];
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.title = `Colour theme — ${meta.name}`;
 }
 
 applyTheme(document.documentElement.dataset.theme || 'navy');
@@ -351,6 +358,7 @@ function setupShell(info) {
   });
 
   setupSearch();
+  setupThemePicker();
   setupNotifications();
 }
 
@@ -2189,6 +2197,62 @@ async function showBook(id) {
     onMount(panel) {
       panel.querySelector('[data-ok]').onclick = closeModal;
       panel.querySelector('[data-close-nav]').addEventListener('click', closeModal);
+    }
+  });
+}
+
+function setupThemePicker() {
+  const btn = document.getElementById('themeBtn');
+  const panel = document.getElementById('themePanel');
+  if (!btn || !panel) return;
+
+  const close = () => {
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  };
+
+  const render = () => {
+    const current = document.documentElement.dataset.theme || 'navy';
+    panel.innerHTML = `<div class="theme-panel-head"><strong>Colour theme</strong><span>Every page</span></div>
+      ${THEMES.map((t) => `<button type="button" class="theme-choice" data-theme-id="${t.id}" aria-pressed="${t.id === current}">
+          <span class="theme-swatch" style="background:${t.colors[0]}"><i style="background:${t.colors[1]}"></i><i style="background:${t.colors[2]}"></i></span>
+          <span class="theme-choice-text"><strong>${t.name}</strong><small>${t.hint}</small></span>
+          <span class="theme-check">${icon('check', 15)}</span>
+        </button>`).join('')}`;
+
+    panel.querySelectorAll('[data-theme-id]').forEach((choice) => {
+      choice.addEventListener('click', () => {
+        applyTheme(choice.dataset.themeId);
+        panel.querySelectorAll('[data-theme-id]').forEach((other) =>
+          other.setAttribute('aria-pressed', String(other === choice))
+        );
+        close();
+        btn.focus();
+      });
+    });
+  };
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = panel.hidden;
+    if (open) render();
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    /* Move focus into the list for keyboard users only; a pointer click
+     * would otherwise paint a focus ring on the selected row. */
+    if (open && e.detail === 0) {
+      const selected = panel.querySelector('[aria-pressed="true"]');
+      if (selected) selected.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      close();
+      btn.focus();
     }
   });
 }
