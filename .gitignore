@@ -1,0 +1,8 @@
+build/
+test-data/
+node_modules/
+*.o
+.DS_Store
+
+# Freebuff source-file fingerprint metadata
+files/.freebuff-project-files.json

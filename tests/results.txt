@@ -1,0 +1,83 @@
+== Library Management System - C core test suite ==
+
+  PASS  T00 initialise data directory and files
+  PASS  T00c set application date to 2026-03-10
+  PASS  T01 register a student
+  PASS  T01b reject duplicate student ID
+  PASS  T01c reject invalid email address
+  PASS  T01d reject invalid phone number
+  PASS  T01e register a second student
+  PASS  T02 register a faculty member
+  PASS  T02b reject duplicate faculty ID
+  PASS  T03 add a new book (3 copies)
+  PASS  T03b reject duplicate book ID
+  PASS  T03c add a single-copy book
+  PASS  T03d add a second multi-copy book
+  PASS  T03e add a book for date-edge tests
+  PASS  T03f add a book for borrowing-limit test
+  PASS  T03g ISBN with hyphens accepted
+  PASS  T05 reject issue to an unregistered student
+  PASS  T05b reject issue of a nonexistent book
+  PASS  T04 issue an available book to a student
+  PASS  T04b due date is issue date + 21 days (2026-01-31)
+  PASS  T04c available copies decreased to 2
+  PASS  T04d reject duplicate active allocation of the same book
+  PASS  T07 issue a book to faculty
+  PASS  T07b faculty due date uses the 60 day faculty policy
+  PASS  T06 reject issue when no copy is available
+  PASS  T06b single-copy book shows 0 available
+  PASS  T08 return a student book on its due date
+  PASS  T08b overdue days is 0
+  PASS  T08c fine is Rs.0 when returned on time
+  PASS  T08d available copies restored to 3
+  PASS  T12 reject returning the same transaction twice
+  PASS  T12b double return did not inflate the inventory
+  PASS  T09 due date crosses into February
+  PASS  T09b one calendar day late
+  PASS  T09c fine is Rs.3 for one overdue day
+  PASS  T10 due date is 2026-03-22
+  PASS  T10b five calendar days late
+  PASS  T10c fine is Rs.15 (5 days x Rs.3)
+  PASS  T11 return a faculty allocation
+  PASS  T11b faculty overdue days calculated (26)
+  PASS  T11c faculty fine is Rs.0 under the default policy
+  PASS  T13 inventory restored after returns
+  PASS  T13b inventory report lists every title
+  PASS  T13c CSV export has a header row
+  PASS  T16a issue a book in a leap year
+  PASS  T16b leap year: 2024-02-20 + 21 days = 2024-03-12
+  PASS  T16c early return before a leap-year due date is free
+  PASS  T16d month boundary: 2023-01-25 + 21 days = 2023-02-15
+  PASS  T16e one day late across a month boundary = Rs.3
+  PASS  T17a second active loan
+  PASS  T17b second active loan
+  PASS  T17c third active loan (at the limit)
+  PASS  T17d borrowing limit of 3 books enforced
+  PASS  T18 overdue transaction filter runs
+  PASS  T18b policy settings saved
+  PASS  T18c invalid settings rejected
+  PASS  T18d dashboard counts registered students
+  PASS  T18e inventory and loans agree
+  PASS  T18f dashboard counts book titles
+  PASS  T14 records persist after re-initialisation
+  PASS  T14b student listing reloads from disk
+  PASS  T14c file information available for backup page
+  PASS  T19 search books by author
+  PASS  T19b available-books filter
+  PASS  T19c search faculty by name
+  PASS  T15a backup export has a valid header
+  PASS  T15b backup contains student records
+  PASS  T15c backup contains allocations
+  PASS  T15d backup ends with the END marker
+  PASS  T15e restore without confirmation is refused
+  PASS  T15f backup restored with confirmation
+  PASS  T15g restored student count reported
+  PASS  T15h records present after restore
+  PASS  T15i inventory consistent after restore
+  PASS  T15j invalid backup rejected
+  PASS  T15k corrupted backup header rejected
+  PASS  T15l backup with unknown student rejected
+  PASS  T15m a rejected restore leaves existing data intact
+
+78 checks, 0 failures
+ALL TESTS PASSED
