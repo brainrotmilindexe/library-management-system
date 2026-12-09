@@ -1047,6 +1047,9 @@ char *report_json(const char *type)
     int i;
     char *result;
 
+    /* Zero the table first: build_report() can fail before rt_init(),
+     * and freeing uninitialised buffers would be undefined behaviour. */
+    memset(&t, 0, sizeof(t));
     rc = build_report(type, &t);
     if (rc != LIB_OK) {
         rt_free(&t);
@@ -1081,6 +1084,7 @@ char *report_csv(const char *type)
     int rc;
     char *result;
 
+    memset(&t, 0, sizeof(t));
     rc = build_report(type, &t);
     if (rc != LIB_OK) {
         rt_free(&t);

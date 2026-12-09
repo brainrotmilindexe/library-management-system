@@ -10,6 +10,7 @@
  */
 
 const STATE_PATH = '/api/state';
+const MAX_BODY_BYTES = 5 * 1024 * 1024;   /* the six .dat files are a few KB */
 
 export default {
   async fetch(request, env) {
@@ -50,6 +51,24 @@ async function readState(env) {
   }
 }
 
+/* Writes are accepted only from this site's own pages: a cross-site form
+ * or fetch must not be able to replace the library. */
+function sameOrigin(request) {
+  const url = new URL(request.url);
+  const origin = request.headers.get('origin');
+  const referer = request.headers.get('referer');
+  let source = origin;
+  if (!source && referer) {
+    try { source = new URL(referer).origin; } catch (err) { return false; }
+  }
+  if (!source) return true;          /* same-origin fetch may omit Origin */
+  try {
+    return new URL(source).host === url.host;
+  } catch (err) {
+    return false;
+  }
+}
+
 async function handleState(request, env) {
   if (!env.DB) return json({ error: 'Shared storage is not configured' }, 503);
   if (request.method === 'GET') {
@@ -58,15 +77,37 @@ async function handleState(request, env) {
   if (request.method !== 'PUT') {
     return json({ error: 'Method not allowed' }, 405);
   }
+  if (!sameOrigin(request)) {
+    return json({ error: 'Cross-origin writes are not allowed' }, 403);
+  }
+  const type = request.headers.get('content-type') || '';
+  if (!type.toLowerCase().startsWith('application/json')) {
+    return json({ error: 'Expected a JSON body' }, 415);
+  }
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared > MAX_BODY_BYTES) {
+    return json({ error: 'The library data is too large' }, 413);
+  }
 
+  let text;
   let payload;
   try {
-    payload = await request.json();
+    text = await request.text();
+    if (text.length > MAX_BODY_BYTES) {
+      return json({ error: 'The library data is too large' }, 413);
+    }
+    payload = JSON.parse(text);
   } catch (err) {
     return json({ error: 'Invalid JSON body' }, 400);
   }
   if (!payload || typeof payload.files !== 'object' || payload.files === null) {
     return json({ error: 'Missing files' }, 400);
+  }
+  const names = Object.keys(payload.files);
+  if (names.length > 6 ||
+      names.some((n) => !/^(students|faculty|books|issues|transactions|settings)\.dat$/.test(n)) ||
+      names.some((n) => typeof payload.files[n] !== 'string')) {
+    return json({ error: 'Unexpected files in the payload' }, 400);
   }
 
   const baseVersion = Number(payload.version) || 0;

@@ -9,7 +9,7 @@ CC      ?= gcc
 CFLAGS  ?= -std=c11 -Wall -Wextra -Wno-unused-parameter -Iinclude
 SRC     := $(wildcard src/*.c)
 
-.PHONY: all wasm test serve seed clean
+.PHONY: all wasm test test-audit serve seed clean
 
 all: wasm
 
@@ -18,6 +18,13 @@ wasm:
 
 test: build/test_native
 	./build/test_native
+
+test-audit: build/test_audit
+	./build/test_audit
+
+build/test_audit: $(SRC) tests/test_audit.c
+	@mkdir -p build
+	$(CC) $(CFLAGS) -DLIB_DATA_DIR='"audit-data"' $(SRC) tests/test_audit.c -o $@
 
 build/test_native: $(SRC) tests/test_native.c
 	@mkdir -p build

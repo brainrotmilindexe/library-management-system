@@ -602,8 +602,12 @@ static char *issue_response(const char *personType, const char *personId,
         return fail();
     }
     issue_build_view(&rec, &view);
-    book_find(bookId, &book);
-    settings_load(&settings);
+    if (book_find(bookId, &book) != LIB_OK) {
+        return fail();
+    }
+    if (settings_load(&settings) != LIB_OK) {
+        return fail();
+    }
     lib_clear_error();
 
     sb_init(&data);

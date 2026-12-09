@@ -85,6 +85,15 @@ int return_book(const char *txn, const char *returnDate, IssueView *out,
                       rec.issueDate);
         return LIB_ERR_INVALID;
     }
+    /* A book cannot come back tomorrow: a future date would record the
+     * return before it happened and count days that have not passed. */
+    {
+        Date today;
+        if (date_today(&today) == LIB_OK && date_compare(returned, today) > 0) {
+            lib_set_error("Return date cannot be in the future");
+            return LIB_ERR_INVALID;
+        }
+    }
 
     late = date_diff_days(returned, due);
     if (late < 0) {

@@ -78,6 +78,35 @@
   PASS  T15k corrupted backup header rejected
   PASS  T15l backup with unknown student rejected
   PASS  T15m a rejected restore leaves existing data intact
-
-78 checks, 0 failures
 ALL TESTS PASSED
+78 checks, 0 failures
+
+== Audit regression tests (make test-audit) ==
+
+  PASS  A00 initialise data files
+  PASS  A00b empty student file lists as an empty array
+  PASS  A00c inventory report on an empty library
+  PASS  A01 short student ID rejected by C validation
+  PASS  A01b register a student
+  PASS  A02 add Book One (2 copies)
+  PASS  A02b add Book Two (1 copy)
+  PASS  A03 book edit cannot reuse another title's ISBN
+  PASS  A03b refused edit left the record intact
+  PASS  A04 issue Book One
+  PASS  A05 return after the due date is accepted
+  PASS  A05b one day late costs Rs.3
+  PASS  A06 return date in the future rejected
+  PASS  A06b return date before the issue date rejected
+  PASS  A06c valid return still works
+  PASS  A07 second return of the same loan rejected
+  PASS  A08 issue the single copy
+  PASS  A08b a title with one copy cannot be issued twice
+  PASS  A09 total copies below 1 rejected
+  PASS  A09b cannot reduce copies below the number on loan
+  PASS  A09c availability unchanged after the refused edit
+  PASS  A10 unknown borrower type rejected
+  PASS  A10b unknown book ID rejected
+  PASS  A11 unknown report name rejected
+  PASS  A12 corrupted data file reported as an error
+ALL AUDIT TESTS PASSED
+25 checks, 0 failures

@@ -316,6 +316,11 @@ int main(void)
     check(strcmp(due, "2026-03-22") == 0, "T10 due date is 2026-03-22");
     release(r);
 
+    /* Move the application date past the return date: a return can only
+     * be recorded for today or an earlier day. */
+    r = (char *)api_set_today("2026-04-02");
+    release(r);
+
     r = (char *)api_return_book(txnFive, "2026-03-27");
     get_int(r, "overdueDays", &value);
     check(value == 5, "T10b five calendar days late");

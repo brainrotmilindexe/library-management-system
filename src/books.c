@@ -263,7 +263,17 @@ int book_update(const Book *b)
             old = list[i];
             break;
         }
-        if (strcmp(list[i].isbn, b->isbn) == 0) {
+    }
+    if (index < 0) {
+        free(list);
+        lib_set_error("Book ID '%s' does not exist in the inventory", b->id);
+        return LIB_ERR_NOT_FOUND;
+    }
+
+    /* Check the whole file for the ISBN, skipping this record.  Checking
+     * inside the search loop missed titles stored after this one. */
+    for (i = 0; i < n; ++i) {
+        if (i != index && strcmp(list[i].isbn, b->isbn) == 0) {
             char existingId[BOOK_ID_LEN];
             snprintf(existingId, sizeof(existingId), "%s", list[i].id);
             free(list);
@@ -273,11 +283,6 @@ int book_update(const Book *b)
         }
     }
     free(list);
-
-    if (index < 0) {
-        lib_set_error("Book ID '%s' does not exist in the inventory", b->id);
-        return LIB_ERR_NOT_FOUND;
-    }
 
     rec = old;
     strncpy(rec.isbn, b->isbn, BOOK_ISBN_LEN - 1);

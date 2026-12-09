@@ -13,6 +13,7 @@ Two layers are tested:
 
 ```bash
 make test          # builds and runs the C suite (78 checks)
+make test-audit    # audit regression cases (25 checks)
 ./build-wasm.sh    # rebuilds public/library.js + public/library.wasm (needs emcc)
 make serve         # http://localhost:3000
 ```

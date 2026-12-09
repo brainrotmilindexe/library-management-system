@@ -318,6 +318,18 @@ int file_update_record(const char *path, const char *magic, int index,
         return LIB_ERR_CORRUPT;
     }
     offset = (long)sizeof(FileHeader) + (long)index * (long)recSize;
+    /* Never write past the end of the file: an out-of-range index would
+     * otherwise grow the file with a hole and shift every later record. */
+    if (fseek(f, 0L, SEEK_END) != 0) {
+        fclose(f);
+        lib_set_error("Cannot measure the data file");
+        return LIB_ERR_FILE;
+    }
+    if (offset + (long)recSize > ftell(f)) {
+        fclose(f);
+        lib_set_error("Record %d is outside the data file", index);
+        return LIB_ERR_CORRUPT;
+    }
     if (fseek(f, offset, SEEK_SET) != 0) {
         fclose(f);
         lib_set_error("Cannot seek to the record to update");
