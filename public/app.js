@@ -96,7 +96,7 @@ const TODAY = localDateISO();
 /* Presentation-only preference, remembered in this browser.  Themes do
  * not touch library records or the C policy settings. */
 const THEMES = [
-  { id: 'navy', name: 'Meridian Navy', hint: 'Blue · deep navy', colors: ['#0a1e39', '#2563eb', '#dbeafe'] },
+  { id: 'navy', name: 'Classic Navy', hint: 'Blue · deep navy', colors: ['#0a1e39', '#2563eb', '#dbeafe'] },
   { id: 'emerald', name: 'Oxford Emerald', hint: 'Green · forest', colors: ['#06332b', '#059669', '#d1fae5'] },
   { id: 'burgundy', name: 'Library Burgundy', hint: 'Wine · burgundy', colors: ['#360a16', '#be123c', '#ffe4e6'] },
   { id: 'royal', name: 'Royal Violet', hint: 'Purple · indigo', colors: ['#1b1042', '#7c3aed', '#ede9fe'] },

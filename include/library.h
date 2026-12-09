@@ -1,6 +1,6 @@
 /*
- * library.h  --  Shared definitions for the Meridian University Library
- *                Management System (C / WebAssembly).
+ * library.h  --  Shared definitions for the Library Management System
+ *                (C / WebAssembly).
  *
  * This header holds the constants, status codes, the settings record,
  * the generic file-operation API and the cross-module helpers that

@@ -4,7 +4,9 @@ A complete library administration system for a B.Tech **C Programming** project.
 
 Records live in real `.dat` files opened with `fopen` / `fread` / `fwrite` / `fseek` / `fclose` / `remove`. In the browser those files sit on Emscripten's **IDBFS** filesystem, which is backed by IndexedDB, so they survive page reloads and browser restarts.
 
-**Live demo: <https://meridian-university-library-kh7z7s.freebuff.site>** — nothing to install. The site seeds its demo records on first visit and every visitor shares the same library.
+**Live demo: <https://meridian-university-library-kh7z7s.freebuff.site>** — nothing to install.
+
+**Code: <https://github.com/brainrotmilindexe/library-management-system>** The site seeds its demo records on first visit and every visitor shares the same library.
 
 ![Dashboard](files/dashboard-final.png)
 
@@ -311,7 +313,7 @@ Ten pages, all connected to the C core:
 9. **Data backup** — export, validated restore, live file listing.
 10. **Settings** — library name, loan periods, fines, borrowing limits (saved to `settings.dat`), plus an Appearance picker with five colour themes.
 
-**Colour themes.** Settings → Appearance offers Meridian Navy (default), Oxford Emerald, Library Burgundy, Royal Violet and Graphite Cyan. A theme recolours the sidebar chrome, buttons, links, charts and accent surfaces through CSS custom properties; neutral page surfaces and the green/amber/red status colours stay readable in every palette. The choice is a presentation preference stored in this browser's `localStorage` (not in the C records), applied before first paint and remembered across reloads.
+**Colour themes.** Settings → Appearance offers Classic Navy (default), Oxford Emerald, Library Burgundy, Royal Violet and Graphite Cyan. A theme recolours the sidebar chrome, buttons, links, charts and accent surfaces through CSS custom properties; neutral page surfaces and the green/amber/red status colours stay readable in every palette. The choice is a presentation preference stored in this browser's `localStorage` (not in the C records), applied before first paint and remembered across reloads.
 
 **Light and dark.** The same Appearance card, and the colour picker in the top bar, switch between light and dark surfaces. Every palette has a dark counterpart: page and card surfaces darken, text and lines flip, and the accent family brightens so buttons, links and status chips stay readable. The first visit follows the operating system's dark-mode preference; the choice is then stored in this browser. Both modes were checked for text contrast on all ten pages in all five palettes.
 

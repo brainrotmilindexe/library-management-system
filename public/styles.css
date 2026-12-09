@@ -1,5 +1,5 @@
 /* ==================================================================
-   Meridian University Library — administration interface
+   Library Management System — administration interface
    Deep navy chrome, white working surfaces, restrained blue accents.
    ================================================================== */
 
@@ -1434,7 +1434,7 @@ table.data td.actions { text-align: right; white-space: nowrap; }
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 40px -24px rgba(0, 0, 0, 0.9);
   --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.95);
 
-  /* Meridian Navy, brightened for dark surfaces. */
+  /* Classic Navy, brightened for dark surfaces. */
   --blue-700: #9ec5ff;
   --blue-600: #6aa8fb;
   --blue-500: #3b82f6;

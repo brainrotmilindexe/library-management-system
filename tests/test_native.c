@@ -391,7 +391,7 @@ int main(void)
     check(has(r, "\"ok\":true"), "T18 overdue transaction filter runs");
     release(r);
 
-    r = (char *)api_settings_save("Meridian University Library", 21, 3, 60, 0,
+    r = (char *)api_settings_save("Library Management System", 21, 3, 60, 0,
                                   3, 6, "2026-03-10");
     check(has(r, "\"ok\":true"), "T18b policy settings saved");
     release(r);

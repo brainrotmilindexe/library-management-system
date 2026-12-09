@@ -145,33 +145,33 @@ int demo_seed_if_empty(int *seeded)
 
     /* -- Students ------------------------------------------------------ */
     rc = add_student("S2023001", "Aarav Sharma", "Computer Science", "3rd Year",
-                     "aarav.sharma@meridian.edu", "9812345670", "2023-07-15");
+                     "aarav.sharma@library.edu", "9812345670", "2023-07-15");
     if (rc == LIB_OK)
         rc = add_student("S2023002", "Diya Patel", "Electronics & Communication",
-                         "3rd Year", "diya.patel@meridian.edu", "9823456781",
+                         "3rd Year", "diya.patel@library.edu", "9823456781",
                          "2023-07-15");
     if (rc == LIB_OK)
         rc = add_student("S2023003", "Rohan Verma", "Mechanical Engineering",
-                         "2nd Year", "rohan.verma@meridian.edu", "9834567892",
+                         "2nd Year", "rohan.verma@library.edu", "9834567892",
                          "2024-07-20");
     if (rc == LIB_OK)
         rc = add_student("S2023004", "Ananya Rao", "Computer Science", "2nd Year",
-                         "ananya.rao@meridian.edu", "9845678903", "2024-07-20");
+                         "ananya.rao@library.edu", "9845678903", "2024-07-20");
     if (rc == LIB_OK)
         rc = add_student("S2023005", "Kabir Singh", "Civil Engineering",
-                         "4th Year", "kabir.singh@meridian.edu", "9856789014",
+                         "4th Year", "kabir.singh@library.edu", "9856789014",
                          "2022-08-01");
     if (rc == LIB_OK)
         rc = add_student("S2023006", "Meera Nair", "Information Technology",
-                         "1st Year", "meera.nair@meridian.edu", "9867890125",
+                         "1st Year", "meera.nair@library.edu", "9867890125",
                          "2025-07-28");
     if (rc == LIB_OK)
         rc = add_student("S2023007", "Arjun Mehta", "Electrical Engineering",
-                         "2nd Year", "arjun.mehta@meridian.edu", "9878901236",
+                         "2nd Year", "arjun.mehta@library.edu", "9878901236",
                          "2024-07-20");
     if (rc == LIB_OK)
         rc = add_student("S2023008", "Ishita Banerjee", "Biotechnology",
-                         "1st Year", "ishita.banerjee@meridian.edu", "9889012347",
+                         "1st Year", "ishita.banerjee@library.edu", "9889012347",
                          "2025-07-28");
     if (rc != LIB_OK) {
         return rc;
@@ -179,18 +179,18 @@ int demo_seed_if_empty(int *seeded)
 
     /* -- Faculty ------------------------------------------------------- */
     rc = add_faculty("F1001", "Dr. Meera Iyer", "Computer Science",
-                     "meera.iyer@meridian.edu", "9901234567", "2018-06-11");
+                     "meera.iyer@library.edu", "9901234567", "2018-06-11");
     if (rc == LIB_OK)
         rc = add_faculty("F1002", "Dr. Sanjay Kulkarni", "Mechanical Engineering",
-                         "sanjay.kulkarni@meridian.edu", "9912345678",
+                         "sanjay.kulkarni@library.edu", "9912345678",
                          "2016-01-09");
     if (rc == LIB_OK)
         rc = add_faculty("F1003", "Prof. Nandini Desai", "Information Technology",
-                         "nandini.desai@meridian.edu", "9923456789",
+                         "nandini.desai@library.edu", "9923456789",
                          "2019-03-04");
     if (rc == LIB_OK)
         rc = add_faculty("F1004", "Dr. Vikram Bose", "Physics",
-                         "vikram.bose@meridian.edu", "9934567890", "2012-08-22");
+                         "vikram.bose@library.edu", "9934567890", "2012-08-22");
     if (rc != LIB_OK) {
         return rc;
     }
