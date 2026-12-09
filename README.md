@@ -105,7 +105,7 @@ All decisions (`ok: true/false`, the error message, the computed due date, the f
 ## 3. Project layout
 
 ```
-library-management/
+library-management-system/
 ├── index.html                 App shell: sidebar, top bar, page container
 ├── Makefile                   wasm / test / serve / seed targets
 ├── build-wasm.sh              Emscripten build (IDBFS + exports)
@@ -296,7 +296,7 @@ Restore is deliberately careful:
 4. Records are written to temporary files and only then renamed over the originals.
 5. Nothing is replaced until the user confirms in the UI, and a rejected file leaves existing data untouched.
 
-This is stated plainly in the UI: records are stored **in this browser only**. It is not a shared multi-computer library database.
+The UI says where the records live: **one shared library** on the published site (stored in a D1 database behind `/api/state`), or this browser's IndexedDB when you serve the files with a plain static server.
 
 ---
 

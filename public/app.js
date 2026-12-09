@@ -1999,7 +1999,7 @@ PAGES.backup = async function (view) {
     const c = res.data;
     const confirmed = await confirmDialog({
       title: 'Replace all current records?',
-      message: `“${file.name}” passed validation and contains ${c.students} students, ${c.faculty} faculty, ${c.books} books, ${c.issues} allocations and ${c.transactions} audit entries. Restoring it replaces every record currently in this browser. A safety copy of the current data is written first.`,
+      message: `“${file.name}” passed validation and contains ${c.students} students, ${c.faculty} faculty, ${c.books} books, ${c.issues} allocations and ${c.transactions} audit entries. Restoring it replaces every record ${isSharedStorage() ? 'currently in the shared library' : 'currently in this browser'}. A safety copy of the current data is written first.`,
       confirmLabel: 'Replace records',
       danger: true
     });
