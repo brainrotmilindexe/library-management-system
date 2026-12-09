@@ -4,7 +4,7 @@ A complete library administration system for a B.Tech **C Programming** project.
 
 Records live in real `.dat` files opened with `fopen` / `fread` / `fwrite` / `fseek` / `fclose` / `remove`. In the browser those files sit on Emscripten's **IDBFS** filesystem, which is backed by IndexedDB, so they survive page reloads and browser restarts.
 
-**Live demo: <https://meridian-university-library-kh7z7s.freebuff.site>** — nothing to install.
+**Live demo: <https://library-management-system-nkd9n5.freebuff.site>** — nothing to install.
 
 **Code: <https://github.com/brainrotmilindexe/library-management-system>** The site seeds its demo records on first visit and every visitor shares the same library.
 
@@ -368,11 +368,14 @@ fineValue = late * finePerDay;   /* students: 3; faculty default: 0 */
 make test
 ```
 
-`tests/test_native.c` links the real C modules against a throw-away `test-data/` directory and calls the same `api_*` functions the browser uses. The last run:
+`tests/test_native.c` links the real C modules against a throw-away `test-data/` directory and calls the same `api_*` functions the browser uses. `make test-audit` runs a second suite (`tests/test_audit.c`) for the boundary cases added during the audit: duplicate ISBN on edit, future and pre-issue return dates, reducing copies below the number on loan, unknown report names and a corrupted data file. The last runs:
 
 ```
 78 checks, 0 failures
 ALL TESTS PASSED
+
+23 checks, 0 failures
+ALL AUDIT TESTS PASSED
 ```
 
 It covers all fifteen required cases plus date edge cases (month boundaries and the 2024 leap year), duplicate IDs, invalid input, unavailable books, unregistered borrowers, borrowing limits, double returns, inventory consistency, persistence after re-initialisation and backup validation/restore.
@@ -388,6 +391,8 @@ Full matrix and observed values: [`tests/test_cases.md`](tests/test_cases.md). R
 ## 12. Limitations (stated honestly)
 
 * **Sharing depends on how it is served.** The published site shares one library through `POST`/`GET /api/state`; a plain static server (`make serve`) keeps records in that browser profile only, and clearing site data deletes them. The backup file remains the way to move or preserve data.
+* **Writes to the shared library are not authenticated.** `/api/state` accepts a write only from this site's own pages (same-origin check, JSON body, 5 MB limit), but anyone who can reach the site can change the library. It is an administration console for one trusted operator.
+* **The shared library is readable by anyone with the address.** It contains the demo students and staff, not real people.
 * **Simultaneous edits are last-writer-safe, not merged.** If two operators change the library at the same moment, the later browser is asked to reload the shared copy, so its unsaved change is dropped rather than corrupting the records.
 * **No authentication.** It is an administration console for one trusted operator, as the assignment describes.
 * **Printing** uses the browser's print dialog on a print-optimised report view.
