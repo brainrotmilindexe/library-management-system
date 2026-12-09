@@ -6,7 +6,9 @@ Records live in real `.dat` files opened with `fopen` / `fread` / `fwrite` / `fs
 
 **Live demo: <https://library-management-system-nkd9n5.freebuff.site>** — nothing to install.
 
-**Code: <https://github.com/brainrotmilindexe/library-management-system>** The site seeds its demo records on first visit and every visitor shares the same library.
+**Code: <https://github.com/brainrotmilindexe/library-management-system>**
+
+The site seeds its demo records on first visit and every visitor shares the same library.
 
 ![Dashboard](files/dashboard-final.png)
 
@@ -374,7 +376,7 @@ make test
 78 checks, 0 failures
 ALL TESTS PASSED
 
-23 checks, 0 failures
+25 checks, 0 failures
 ALL AUDIT TESTS PASSED
 ```
 
